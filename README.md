@@ -104,7 +104,65 @@ pip install torch==2.5.1 torch-geometric numpy==1.24.4 scikit-learn wandb
 
 ## Usage
 
-Code will be released soon.
+### Training DANN-ALTER-Con (our method)
+```bash
+python source/experiments/our_method/run_dann_alter_con.py \
+    --lambda_max 0.2 \
+    --gamma 5.0 \
+    --alpha 0.5 \
+    --source_sites NYU UM_1 USM UCLA_1 PITT YALE MAX_MUN \
+    --val_site TRINITY \
+    --lr 1e-4 \
+    --epochs 200 \
+    --output_dir results/our_method
+```
+
+### Running baselines
+```bash
+python source/experiments/baselines/run_baseline_A_alter.py \
+    --source_sites NYU UM_1 USM UCLA_1 PITT YALE MAX_MUN \
+    --val_site TRINITY \
+    --lr 1e-4 --epochs 200 --output_dir results/baselines/alter
+
+python source/experiments/baselines/run_mlp_baseline.py \
+    --source_sites NYU UM_1 USM UCLA_1 PITT YALE MAX_MUN \
+    --val_site TRINITY \
+    --lr 1e-4 --epochs 200 --output_dir results/baselines/mlp
+```
+
+### Running ablation study
+```bash
+python source/experiments/ablation/run_ablation_B_nogrl.py \
+    --lambda_max 0.2 --gamma 5.0 \
+    --source_sites NYU UM_1 USM UCLA_1 PITT YALE MAX_MUN \
+    --val_site TRINITY --lr 1e-4 --epochs 200
+
+python source/experiments/ablation/run_ablation_C_dann.py \
+    --lambda_max 0.2 --gamma 5.0 \
+    --source_sites NYU UM_1 USM UCLA_1 PITT YALE MAX_MUN \
+    --val_site TRINITY --lr 1e-4 --epochs 200
+
+python source/experiments/ablation/run_ablation_D_supcon.py \
+    --alpha 0.5 \
+    --source_sites NYU UM_1 USM UCLA_1 PITT YALE MAX_MUN \
+    --val_site TRINITY --lr 1e-4 --epochs 200
+```
+
+### Generating figures
+```bash
+python generate_figures/generate_fig_a_gap.py
+python generate_figures/generate_fig_b_scaling.py
+python generate_figures/generate_fig_c_sensitivity.py
+python generate_figures/generate_fig_d_radar.py
+python generate_figures/generate_combined_figures.py
+```
+
+### Using SLURM scripts
+```bash
+sbatch scripts/run_ablation_E_our.sh
+sbatch scripts/run_sc_A_baseline.sh
+sbatch scripts/run_sc_E_our_dann_con.sh
+```
 
 ---
 
